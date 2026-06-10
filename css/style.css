@@ -1,0 +1,325 @@
+/* ============================================================
+   SABLE STUDIO — Global Stylesheet
+   Covers: base, layout helpers, nav, animations, components
+   All page-specific CSS is consolidated here.
+   ============================================================ */
+
+
+/* ── Reset & Base ─────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #FAFAF7;
+  font-family: 'DM Sans', sans-serif;
+  color: #1C1C1A;
+  -webkit-font-smoothing: antialiased;
+  margin: 0;
+}
+
+/* Alpine cloak — prevents flash of un-rendered template content */
+[x-cloak] {
+  display: none !important;
+}
+
+
+/* ── Scroll Reveal ────────────────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal.d1 { transition-delay: 0.10s; }
+.reveal.d2 { transition-delay: 0.20s; }
+.reveal.d3 { transition-delay: 0.30s; }
+.reveal.d4 { transition-delay: 0.40s; }
+
+
+/* ── Navigation ───────────────────────────────────────────── */
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: #1C1C1A;
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+
+/* ============================================================
+   HOME PAGE
+   ============================================================ */
+
+/* ── Clients Marquee ──────────────────────────────────────── */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.marquee-track {
+  animation: marquee 24s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* ── Service Cards (Home preview) ─────────────────────────── */
+.svc-card:hover .svc-icon {
+  transform: scale(1.12);
+}
+
+.svc-icon {
+  transition: transform 0.3s ease;
+}
+
+/* ── Floating Badge (Hero) ────────────────────────────────── */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-6px); }
+}
+
+.float-badge {
+  animation: float 4s ease-in-out infinite;
+}
+
+
+/* ============================================================
+   SERVICES PAGE
+   ============================================================ */
+
+/* ── Package Card Hover Lift ──────────────────────────────── */
+.pkg-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.pkg-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.08);
+}
+
+
+/* ============================================================
+   ABOUT PAGE
+   ============================================================ */
+
+/* ── Timeline Connector Line ──────────────────────────────── */
+.timeline-item {
+  position: relative;
+}
+
+.timeline-item:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: 19px;
+  top: 44px;
+  bottom: -28px;
+  width: 1px;
+  background: #E8E8E2;
+}
+
+/* ── Skill Bars ───────────────────────────────────────────── */
+.skill-bar-fill {
+  width: 0;
+  transition: width 1.1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.skill-bar-fill.animate {
+  width: var(--target-width);
+}
+
+/* ── Values Card Hover ────────────────────────────────────── */
+.value-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.value-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.07);
+}
+
+
+/* ============================================================
+   TESTIMONIALS PAGE
+   ============================================================ */
+
+/* ── Carousel Track ───────────────────────────────────────── */
+.carousel-track {
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Review Card Hover ────────────────────────────────────── */
+.review-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.review-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.07);
+}
+
+/* ── Filter Pills ─────────────────────────────────────────── */
+.filter-pill.active {
+  background-color: #1C1C1A;
+  color: #FAFAF7;
+}
+
+/* ── Tabular counter numbers ──────────────────────────────── */
+.count-up {
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* ============================================================
+   CONTACT PAGE
+   ============================================================ */
+
+/* ── Form Inputs ──────────────────────────────────────────── */
+.form-input {
+  width: 100%;
+  background: #FAFAF7;
+  border: 1px solid #E8E8E2;
+  border-radius: 0.75rem;
+  padding: 0.875rem 1.125rem;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.875rem;
+  color: #1C1C1A;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-input::placeholder {
+  color: #78786E;
+}
+
+.form-input:focus {
+  border-color: #1C1C1A;
+  box-shadow: 0 0 0 3px rgba(28, 28, 26, 0.07);
+}
+
+.form-input.error {
+  border-color: #DC4C4C;
+  box-shadow: 0 0 0 3px rgba(220, 76, 76, 0.08);
+}
+
+.form-input.valid {
+  border-color: #4A9A6A;
+  box-shadow: 0 0 0 3px rgba(74, 154, 106, 0.08);
+}
+
+/* ── Budget Radio Pills ───────────────────────────────────── */
+.budget-pill input[type="radio"] {
+  display: none;
+}
+
+.budget-pill label {
+  display: block;
+  padding: 0.5rem 1rem;
+  border: 1px solid #E8E8E2;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.budget-pill input[type="radio"]:checked + label {
+  background: #1C1C1A;
+  border-color: #1C1C1A;
+  color: #FAFAF7;
+}
+
+.budget-pill label:hover {
+  border-color: #1C1C1A;
+}
+
+/* ── Service Checkboxes ───────────────────────────────────── */
+.svc-check input[type="checkbox"] {
+  display: none;
+}
+
+.svc-check label {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid #E8E8E2;
+  border-radius: 0.75rem;
+  font-size: 0.8125rem;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.svc-check label .svc-check-box {
+  width: 1rem;
+  height: 1rem;
+  border: 1.5px solid #E8E8E2;
+  border-radius: 0.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.svc-check input[type="checkbox"]:checked + label {
+  border-color: #1C1C1A;
+  background: #FAFAF7;
+}
+
+.svc-check input[type="checkbox"]:checked + label .svc-check-box {
+  background: #1C1C1A;
+  border-color: #1C1C1A;
+}
+
+.svc-check input[type="checkbox"]:checked + label .svc-check-box svg {
+  display: block;
+}
+
+.svc-check label .svc-check-box svg {
+  display: none;
+}
+
+/* ── Success Checkmark Pop-in ─────────────────────────────── */
+@keyframes scaleIn {
+  from { transform: scale(0.5); opacity: 0; }
+  to   { transform: scale(1);   opacity: 1; }
+}
+
+.success-icon {
+  animation: scaleIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ── Availability Dot Pulse ───────────────────────────────── */
+@keyframes ping {
+  75%, 100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+.ping {
+  animation: ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+}

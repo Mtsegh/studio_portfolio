@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Services — Sable Studio</title>
+  <meta name="description"
+    content="Explore Sable Studio's brand identity, web design, visual design, and brand strategy services crafted for ambitious businesses." />
+
+  <!-- Tailwind Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Alpine.js -->
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap"
+    rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAFAF7',
+            charcoal: '#1C1C1A',
+            muted: '#78786E',
+            gold: '#B8976A',
+            'gold-lt': '#EDE3D4',
+            border: '#E8E8E2',
+          },
+          fontFamily: {
+            display: ['"Playfair Display"', 'serif'],
+            sans: ['"DM Sans"', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #FAFAF7;
+      font-family: 'DM Sans', sans-serif;
+      color: #1C1C1A;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Scroll-reveal ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal.d1 {
+      transition-delay: 0.10s;
+    }
+
+    .reveal.d2 {
+      transition-delay: 0.20s;
+    }
+
+    .reveal.d3 {
+      transition-delay: 0.30s;
+    }
+
+    .reveal.d4 {
+      transition-delay: 0.40s;
+    }
+
+    /* ── Nav underline ── */
+    .nav-link {
+      position: relative;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -3px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: #1C1C1A;
+      transition: width 0.3s ease;
+    }
+
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+
+    /* ── Package card hover lift ── */
+    .pkg-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .pkg-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.08);
+    }
+
+    /* ── Accordion ── */
+    [x-cloak] {
+      display: none !important;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ════════════════════════════════
+     NAVBAR (shared)
+════════════════════════════════ -->
+  <header x-data="{ open: false, scrolled: false }"
+    x-init="window.addEventListener('scroll', () => { scrolled = window.scrollY > 50 })"
+    :class="scrolled ? 'shadow-sm bg-cream/95 backdrop-blur-md' : 'bg-cream'"
+    class="fixed inset-x-0 top-0 z-50 transition-all duration-300">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2.5">
+        <span class="w-7 h-7 bg-charcoal rounded flex items-center justify-center shrink-0">
+          <span class="font-display text-cream text-xs font-bold leading-none">S</span>
+        </span>
+        <span class="font-display text-[1.1rem] font-semibold tracking-tight">Sable Studio</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8" aria-label="Primary">
+        <a href="index.html"
+          class="nav-link text-sm font-medium text-muted hover:text-charcoal transition-colors">Home</a>
+        <a href="services.html" class="nav-link active text-sm font-medium">Services</a>
+        <a href="about.html"
+          class="nav-link text-sm font-medium text-muted hover:text-charcoal transition-colors">About</a>
+        <a href="testimonials.html"
+          class="nav-link text-sm font-medium text-muted hover:text-charcoal transition-colors">Testimonials</a>
+        <a href="contact.html"
+          class="nav-link text-sm font-medium text-muted hover:text-charcoal transition-colors">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="contact.html"
+          class="hidden md:inline-flex items-center gap-1.5 bg-charcoal text-cream text-sm font-medium px-5 py-2.5 rounded-full hover:bg-charcoal/80 transition-colors">
+          Book a Call
+        </a>
+        <button @click="open = !open" class="md:hidden flex flex-col justify-center items-center w-8 h-8 gap-1.5"
+          aria-label="Toggle navigation" :aria-expanded="open">
+          <span :class="open ? 'rotate-45 translate-y-[7px]' : ''"
+            class="block w-5 h-px bg-charcoal transition-transform duration-300 origin-center"></span>
+          <span :class="open ? 'opacity-0 scale-x-0' : ''"
+            class="block w-5 h-px bg-charcoal transition-all duration-200"></span>
+          <span :class="open ? '-rotate-45 -translate-y-[7px]' : ''"
+            class="block w-5 h-px bg-charcoal transition-transform duration-300 origin-center"></span>
+        </button>
+      </div>
+    </div>
+
+    <div x-show="open" x-transition:enter="transition ease-out duration-200"
+      x-transition:enter-start="opacity-0 -translate-y-3" x-transition:enter-end="opacity-100 translate-y-0"
+      x-transition:leave="transition ease-in duration-150" x-transition:leave-end="opacity-0 -translate-y-3"
+      class="md:hidden border-t border-border bg-cream px-6 pt-5 pb-7 flex flex-col gap-5">
+      <a @click="open=false" href="index.html" class="text-sm font-medium text-muted">Home</a>
+      <a @click="open=false" href="services.html" class="text-sm font-medium">Services</a>
+      <a @click="open=false" href="about.html" class="text-sm font-medium text-muted">About</a>
+      <a @click="open=false" href="testimonials.html" class="text-sm font-medium text-muted">Testimonials</a>
+      <a @click="open=false" href="contact.html" class="text-sm font-medium text-muted">Contact</a>
+      <div class="pt-2 border-t border-border">
+        <a href="contact.html"
+          class="flex justify-center items-center bg-charcoal text-cream text-sm font-medium px-5 py-3 rounded-full">Book
+          a Call</a>
+      </div>
+    </div>
+  </header>
+
+
+  <!-- ════════════════════════════════
+     PAGE HERO
+════════════════════════════════ -->
+  <section class="pt-32 pb-16 px-6">
+    <div class="max-w-6xl mx-auto">
+      <p class="reveal text-[0.68rem] tracking-[0.18em] font-medium uppercase text-gold mb-4">What We Offer</p>
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <h1 class="reveal d1 font-display text-5xl sm:text-6xl lg:text-7xl font-semibold leading-[1.08]">
+          Services built<br /><em class="italic font-normal">to grow you.</em>
+        </h1>
+        <p class="reveal d2 text-muted text-base leading-relaxed max-w-sm lg:text-right lg:mb-2">
+          Every service is tailored to your goals. No templates, no shortcuts — just thoughtful design that works.
+        </p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════
+     SERVICES — DETAIL ROWS
+════════════════════════════════ -->
+  <section class="px-6 pb-24">
+    <div class="max-w-6xl mx-auto space-y-5">
+
+      <!-- ── Service 01: Brand Identity ── -->
+      <article x-data="{ open: false }" class="reveal border border-border rounded-2xl overflow-hidden bg-white">
+        <!-- Header row (always visible) -->
+        <button @click="open = !open"
+          class="w-full flex items-center justify-between gap-6 px-8 py-7 text-left hover:bg-gold-lt/30 transition-colors"
+          :aria-expanded="open" aria-controls="svc-01">
+          <div class="flex items-center gap-5">
+            <span class="w-10 h-10 rounded-xl bg-gold-lt flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5 text-gold" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"
+                aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
+              </svg>
+            </span>
+            <div class="flex items-baseline gap-4">
+              <span class="text-[0.65rem] text-muted tracking-widest uppercase">01</span>
+              <h2 class="font-display text-xl font-semibold">Brand Identity</h2>
+            </div>
+          </div>
+          <div class="flex items-center gap-6 shrink-0">
+            <span class="hidden sm:block text-sm text-muted">From $1,200</span>
+            <span :class="open ? 'rotate-45' : 'rotate-0'"
+              class="w-8 h-8 border border-border rounded-full flex items-center justify-center transition-transform duration-300 shrink-0"
+              aria-hidden="true">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+              </svg>
+            </span>
+          </div>
+        </button>
+
+        <!-- Expanded body -->
+        <div id="svc-01" x-show="open" x-cloak x-transition:enter="transition ease-out duration-300"
+          x-transition:enter-start="opacity-0 -translate-y-2" x-transition:enter-end="opacity-100 translate-y-0"
+          x-transition:leave="transition ease-in duration-200" x-transition:leave-end="opacity-0 -translate-y-2"
+          class="px-8 pb-8 border-t border-border">
+          <div class="pt-7 grid md:grid-cols-[1fr_280px] gap-10">
+            <div>
+              <p class="text-muted leading-relaxed mb-6">
+                A strong brand is your most valuable business asset. We build complete identity systems — from the
+                visual language to the verbal tone — that make your business instantly recognisable and impossible to
+                ignore.
+              </p>
+              <ul class="grid sm:grid-cols-2 gap-3">
+                <li class="flex items-center gap-2.5 text-sm">
+                  <span class="w-1.5 h-1.5 rounded-full bg-gold shrink-0"></span>Logo design (primary + variations)
+                </li>
+                <li class="flex items-center gap-2.5 text-sm">
+                  <span class="w-1.5 h-1.5 rounded-full bg-gold shrink-0"></span>Colour palette &amp; typography system
+                </li>
+                <li class="flex items-center gap-2.5 text-sm">
+                  <span class="w-1.5 h-1.5 rounded-full bg-gold shrink-0"></span>Brand guidelines document
+                </li>
+                <li class="flex items-center gap-2.5 text-sm">
+                  <span class="w-1.5 h-1.5 rounded-full bg-gold shrink-0"></span>Business card &amp; letterhead
+                </li>
+                <li class="flex items-center gap-2.5 text-sm">
+                  <span class="w-1.5 h-1.5 rounded-full bg-gold shrink-0"></span>Social media kit
+                </li>
+                <li class="flex items-center gap-2.5 text-sm">
+                  <span class="w-1.5 h-1.5 rounded-full bg-gold shrink-0"></span>2 rounds of revisions
+                </li>
+              </ul>
+            </div>
+            <div class="flex flex-col gap-4">
+              <div class="bg-cream border border-border rounded-xl p-5">
+                <p class="text-xs text-muted uppercase tracking-widest mb-1">Starting at</p>
+                <p class="font-display text-3xl font-semibold">$1,200</p>
+                <p class="text-xs text-muted mt-1">Delivered in 10–14 business days</p>
+              </div>
+              <a href="contact.html"
+                class="flex items-center justify-center gap-2 bg-charcoal text-cream text-sm font-medium px-5 py-3 rounded-full hover:bg-charcoal/80 transition-colors">
+                Get a quote
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"
+                  aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ── Service 02: Web Design ── -->
+      <article x-data="{ open: false }" class="reveal d1 border border-border rounded-2xl overflow-hidden bg-white">
+        <button @click="open = !open"
+          class="w-full flex items-center justify-between gap-6 px-8 py-7 text-left hover:bg-gold-lt/30 transition-colors"
+          :aria-expanded="open" aria-controls="svc-02">
+          <div class="flex items-center gap-5">
+            <span class="w-10 h-10 rounded-xl bg-gold-lt flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5 text-gold" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"
+                aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17H3a2 2 0 01-2-2V5a2 2 0 012-2h14a2 2 0 012 2v10a2 2 0 01-2 2h-2" />
+              </svg>
+            </span>
+            <div class="flex items-baseline gap-4">
+              <span class="text-[0.65rem] text-muted tracking-widest uppercase">02</span>
+              <h2 class="font-display text-xl font-semibold">Web Design</h2>
+            </div>
+          </div>
+          <div class="flex items-center gap-6 shrink-0">
+            <span class="hidden sm:block text-sm text-muted">From $2,500</span>
+            <span :class="open ? 'rotate-45' : 'rotate-0'"
+              class="w-8 h-8 border border-border rounded-full flex items-center justify-center transition-transform duration-300 shrink-0"
+              aria-hidden="true">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+              </svg>
+            </span>
+          </div>
+        </button>
+
+        <div id="svc-02" x-show="open" x-cloak x-transition:enter="transition ease-out duration-300"
+          x-transition:enter-start="opacity-0 -translate-y-2" x-transition:enter-end="opacity-100 translate-y-0"
+          x-transition:leave="transition ease-in duration-200" x-transition:leave-end="opacity-0 -translate-y-2"
+          class="px-8 pb-8 border-t border-border">
+          <div class="pt-7 grid md:grid-cols-[1fr_280px] gap-10">
+            <div>
+              <p class="text-muted leading-relaxed mb-6">
+                Your website is your best salesperson — available 24/7. We design and build fast, conversion-focused
+                websites that look stunning on every device and guide visitors toward taking action.
+              </p>
+              <ul class="grid sm:grid-cols-2 gap-3">
+                <li class="flex items-center gap-2.5 text-sm"><span
+                    class="w-1.5 h-1.5 rounded-full bg-gold shrink-0"></span>Up to 6 custom pages</li>
+                <li class="flex items-center gap-2.5 text-sm"><span
+                    class="w-1.5 h-1.5 rounded-full bg-gold shrink-0"></span>Mobile-first responsive design</li>
+                <li class="flex items-center gap-2.5 text-sm"><span
+                    class="w-1.5 h-1.5 rounded-full bg-gold shrink-0"></span>Contact &amp; lead capture forms</li>
+                <li class="flex items-center gap-2.5 text-sm"><span
+                    class="w-1.5 h-1.5 rounded-full bg-gold shrink-0"></span>SEO-ready HTML structure</li>
+                <li class="flex items-center gap-2.5 text-sm"><span
+                    class="w-1.5 h-1.5 rounded-full bg-gold shrink-0"></span>Netlify / Vercel deployment</li>
+                <li class="flex items-center gap-2.5 text-sm"><span
+                    class="w-1.5 h-1.5 rounded-full bg-gold shrink-0"></span>3 rounds of revisions</li>
+              </ul>
+            </div>
+            <div class="flex flex-col gap-4">
+              <div class="bg-cream border border-border rounded-xl p-5">
+                <p class="text-xs text-muted uppercase tracking-widest mb-1">Starting at</p>
+                <p class="font-display text-3xl font-semibold">$2,500</p>
+                <p class="text-xs text-muted mt-1">Delivered in 14–21 business days</p>
+              </div>
+              <a href="contact.html"
+                class="flex items-center justify-center gap-2 bg-charcoal text-cream text-sm font-medium px-5 py-3 rounded-full hover:bg-charcoal/80 transition-colors">
+                Get a quote
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"
+                  aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ── Service 03: Visual Design ── -->
+      <article x-data="{ open: false }" class="reveal d2 border border-border rounded-2xl overflow-hidden bg-white">
+        <button @click="open = !open"
+          class="w-full flex items-center justify-between gap-6 px-8 py-7 text-left hover:bg-gold-lt/30 transition-colors"
+          :aria-expanded="open" aria-controls="svc-03">
+          <div class="flex items-center gap-5">
+            <span class="w-10 h-10 rounded-xl bg-gold-lt flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5 text-gold" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"
+                aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+            </span>
+            <div class="flex items-baseline gap-4">
+              <span class="text-[0.65rem] text-muted tracking-widest uppercase">03</span>
+              <h2 class="font-display text-xl font-semibold">Visual Design</h2>
+            </div>
+          </div>
+          <div class="flex items-center gap-6 shrink-0">
+            <span class="hidden sm:block text-sm text-muted">From $600</span>
+            <span :class="open ? 'rotate-45' : 'rotate-0'"
+              class="w-8 h-8 border border-border rounded-full flex items-center justify-center transition-transform duration-300 shrink-0"
+              aria-hidden="true">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+              </svg>
+            </span>
+          </div>
+        </button>
+
+        <div id="svc-03" x-show="open" x-cloak x-transition:enter="transition ease-out duration-300"
+          x-transition:enter-start="opacity-0 -translate-y-2" x-transition:enter-end="opacity-100 translate-y-0"
+          x-transition:leave="transition ease-in duration-200" x-transition:leave-end="opacity-0 -translate-y-2"
+          class="px-8 pb-8 border-t border-border">
+          <div class="pt-7 grid md:grid-cols-[1fr_280px] gap-10">
+            <div>
+              <p class="text-muted leading-relaxed mb-6">
+                Consistent, professional visuals across every touchpoint build trust and authority. From social media
+                templates to pitch decks, we create design assets that your team can use consistently and confidently.
+              </p>
+              <ul class="grid sm:grid-cols-2 gap-3">
+                <li class="flex items-center gap-2.5 text-sm"><span
+                    class="w-1.5 h-1.5 rounded-full bg-gold shrink-0"></span>Social media templates (10 posts)</li>
+                <li class="flex items-center gap-2.5 text-sm"><span
+                    class="w-1.5 h-1.5 rounded-full bg-gold shrink-0"></span>Pitch deck / presentation</li>
+                <li class="flex items-center gap-2.5 text-sm"><span
+                    class="w-1.5 h-1.5 rounded-full bg-gold shrink-0"></span>Print collateral (flyers, brochures)</li>
+                <li class="flex items-center gap-2.5 text-sm"><span
+                    class="w-1.5 h-1.5 rounded-full bg-gold shrink-0"></span>Email signature design</li>
+                <li class="flex items-center gap-2.5 text-sm"><span
+                    class="w-1.5 h-1.5 rounded-full bg-gold shrink-0"></span>Editable Figma source files</li>
+                <li class="flex items-center gap-2.5 text-sm"><span
+                    class="w-1.5 h-1.5 rounded-full bg-gold shrink-0"></span>2 rounds of revisions</li>
+              </ul>
+            </div>
+            <div class="flex flex-col gap-4">
+              <div class="bg-cream border border-border rounded-xl p-5">
+                <p class="text-xs text-muted uppercase tracking-widest mb-1">Starting at</p>
+                <p class="font-display text-3xl font-semibold">$600</p>
+                <p class="text-xs text-muted mt-1">Delivered in 5–7 business days</p>
+              </div>
+              <a href="contact.html"
+                class="flex items-center justify-center gap-2 bg-charcoal text-cream text-sm font-medium px-5 py-3 rounded-full hover:bg-charcoal/80 transition-colors">
+                Get a quote
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"
+                  aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ── Service 04: Brand Strategy ── -->
+      <article x-data="{ open: false }" class="reveal d3 border border-border rounded-2xl overflow-hidden bg-white">
+        <button @click="open = !open"
+          class="w-full flex items-center justify-between gap-6 px-8 py-7 text-left hover:bg-gold-lt/30 transition-colors"
+          :aria-expanded="open" aria-controls="svc-04">
+          <div class="flex items-center gap-5">
+            <span class="w-10 h-10 rounded-xl bg-gold-lt flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5 text-gold" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"
+                aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+              </svg>
+            </span>
+            <div class="flex items-baseline gap-4">
+              <span class="text-[0.65rem] text-muted tracking-widest uppercase">04</span>
+              <h2 class="font-display text-xl font-semibold">Brand Strategy</h2>
+            </div>
+          </div>
+          <div class="flex items-center gap-6 shrink-0">
+            <span class="hidden sm:block text-sm text-muted">From $900</span>
+            <span :class="open ? 'rotate-45' : 'rotate-0'"
+              class="w-8 h-8 border border-border rounded-full flex items-center justify-center transition-transform duration-300 shrink-0"
+              aria-hidden="true">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+              </svg>
+            </span>
+          </div>
+        </button>
+
+        <div id="svc-04" x-show="open" x-cloak x-transition:enter="transition ease-out duration-300"
+          x-transition:enter-start="opacity-0 -translate-y-2" x-transition:enter-end="opacity-100 translate-y-0"
+          x-transition:leave="transition ease-in duration-200" x-transition:leave-end="opacity-0 -translate-y-2"
+          class="px-8 pb-8 border-t border-border">
+          <div class="pt-7 grid md:grid-cols-[1fr_280px] gap-10">
+            <div>
+              <p class="text-muted leading-relaxed mb-6">
+                Great design without strategy is just decoration. We dig into your market, competitors, and customers to
+                develop a positioning framework that gives every design decision a clear purpose and direction.
+              </p>
+              <ul class="grid sm:grid-cols-2 gap-3">
+                <li class="flex items-center gap-2.5 text-sm"><span
+                    class="w-1.5 h-1.5 rounded-full bg-gold shrink-0"></span>Competitor landscape audit</li>
+                <li class="flex items-center gap-2.5 text-sm"><span
+                    class="w-1.5 h-1.5 rounded-full bg-gold shrink-0"></span>Brand positioning statement</li>
+                <li class="flex items-center gap-2.5 text-sm"><span
+                    class="w-1.5 h-1.5 rounded-full bg-gold shrink-0"></span>Target audience personas</li>
+                <li class="flex items-center gap-2.5 text-sm"><span
+                    class="w-1.5 h-1.5 rounded-full bg-gold shrink-0"></span>Tone of voice guidelines</li>
+                <li class="flex items-center gap-2.5 text-sm"><span
+                    class="w-1.5 h-1.5 rounded-full bg-gold shrink-0"></span>Core messaging framework</li>
+                <li class="flex items-center gap-2.5 text-sm"><span
+                    class="w-1.5 h-1.5 rounded-full bg-gold shrink-0"></span>1:1 strategy walkthrough call</li>
+              </ul>
+            </div>
+            <div class="flex flex-col gap-4">
+              <div class="bg-cream border border-border rounded-xl p-5">
+                <p class="text-xs text-muted uppercase tracking-widest mb-1">Starting at</p>
+                <p class="font-display text-3xl font-semibold">$900</p>
+                <p class="text-xs text-muted mt-1">Delivered in 7–10 business days</p>
+              </div>
+              <a href="contact.html"
+                class="flex items-center justify-center gap-2 bg-charcoal text-cream text-sm font-medium px-5 py-3 rounded-full hover:bg-charcoal/80 transition-colors">
+                Get a quote
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"
+                  aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════
+     PACKAGES
+════════════════════════════════ -->
+  <section class="py-24 px-6 bg-white border-y border-border">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-14">
+        <p class="reveal text-[0.68rem] tracking-[0.18em] font-medium uppercase text-gold mb-3">Bundled Packages</p>
+        <h2 class="reveal d1 font-display text-4xl lg:text-5xl font-semibold leading-[1.12]">
+          Everything you need,<br /><em class="italic font-normal">bundled simply.</em>
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+
+        <!-- Starter -->
+        <div class="reveal pkg-card border border-border rounded-2xl p-8 flex flex-col">
+          <p class="text-[0.65rem] tracking-widest uppercase text-muted mb-4">Starter</p>
+          <p class="font-display text-4xl font-semibold mb-1">$1,500</p>
+          <p class="text-sm text-muted mb-8">Perfect for new businesses launching their brand.</p>
+          <ul class="space-y-3 mb-8 flex-1">
+            <li class="flex items-center gap-2.5 text-sm"><span
+                class="w-4 h-4 rounded-full bg-gold-lt flex items-center justify-center shrink-0"><svg
+                  class="w-2.5 h-2.5 text-gold" fill="none" stroke="currentColor" stroke-width="2.5"
+                  viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg></span>Logo design</li>
+            <li class="flex items-center gap-2.5 text-sm"><span
+                class="w-4 h-4 rounded-full bg-gold-lt flex items-center justify-center shrink-0"><svg
+                  class="w-2.5 h-2.5 text-gold" fill="none" stroke="currentColor" stroke-width="2.5"
+                  viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg></span>Colour &amp; type system</li>
+            <li class="flex items-center gap-2.5 text-sm"><span
+                class="w-4 h-4 rounded-full bg-gold-lt flex items-center justify-center shrink-0"><svg
+                  class="w-2.5 h-2.5 text-gold" fill="none" stroke="currentColor" stroke-width="2.5"
+                  viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg></span>Brand guidelines (PDF)</li>
+            <li class="flex items-center gap-2.5 text-sm"><span
+                class="w-4 h-4 rounded-full bg-gold-lt flex items-center justify-center shrink-0"><svg
+                  class="w-2.5 h-2.5 text-gold" fill="none" stroke="currentColor" stroke-width="2.5"
+                  viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg></span>Business card design</li>
+            <li class="flex items-center gap-2.5 text-sm text-muted"><span
+                class="w-4 h-4 rounded-full bg-border flex items-center justify-center shrink-0"><svg
+                  class="w-2.5 h-2.5 text-muted" fill="none" stroke="currentColor" stroke-width="2.5"
+                  viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg></span>Website design</li>
+            <li class="flex items-center gap-2.5 text-sm text-muted"><span
+                class="w-4 h-4 rounded-full bg-border flex items-center justify-center shrink-0"><svg
+                  class="w-2.5 h-2.5 text-muted" fill="none" stroke="currentColor" stroke-width="2.5"
+                  viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg></span>Brand strategy</li>
+          </ul>
+          <a href="contact.html"
+            class="flex items-center justify-center gap-2 border border-charcoal text-charcoal text-sm font-medium px-5 py-3 rounded-full hover:bg-charcoal hover:text-cream transition-colors">
+            Get started
+          </a>
+        </div>
+
+        <!-- Growth — highlighted -->
+        <div class="reveal d1 pkg-card bg-charcoal rounded-2xl p-8 flex flex-col relative">
+          <span
+            class="absolute -top-3 left-1/2 -translate-x-1/2 bg-gold text-cream text-[0.65rem] font-medium tracking-widest uppercase px-4 py-1 rounded-full">Most
+            Popular</span>
+          <p class="text-[0.65rem] tracking-widest uppercase text-cream/50 mb-4">Growth</p>
+          <p class="font-display text-4xl font-semibold text-cream mb-1">$3,800</p>
+          <p class="text-sm text-cream/55 mb-8">For established businesses ready to scale.</p>
+          <ul class="space-y-3 mb-8 flex-1">
+            <li class="flex items-center gap-2.5 text-sm text-cream"><span
+                class="w-4 h-4 rounded-full bg-white/10 flex items-center justify-center shrink-0"><svg
+                  class="w-2.5 h-2.5 text-gold" fill="none" stroke="currentColor" stroke-width="2.5"
+                  viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg></span>Full brand identity system</li>
+            <li class="flex items-center gap-2.5 text-sm text-cream"><span
+                class="w-4 h-4 rounded-full bg-white/10 flex items-center justify-center shrink-0"><svg
+                  class="w-2.5 h-2.5 text-gold" fill="none" stroke="currentColor" stroke-width="2.5"
+                  viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg></span>5-page website design</li>
+            <li class="flex items-center gap-2.5 text-sm text-cream"><span
+                class="w-4 h-4 rounded-full bg-white/10 flex items-center justify-center shrink-0"><svg
+                  class="w-2.5 h-2.5 text-gold" fill="none" stroke="currentColor" stroke-width="2.5"
+                  viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg></span>Social media kit (15 templates)</li>
+            <li class="flex items-center gap-2.5 text-sm text-cream"><span
+                class="w-4 h-4 rounded-full bg-white/10 flex items-center justify-center shrink-0"><svg
+                  class="w-2.5 h-2.5 text-gold" fill="none" stroke="currentColor" stroke-width="2.5"
+                  viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg></span>Brand strategy session</li>
+            <li class="flex items-center gap-2.5 text-sm text-cream"><span
+                class="w-4 h-4 rounded-full bg-white/10 flex items-center justify-center shrink-0"><svg
+                  class="w-2.5 h-2.5 text-gold" fill="none" stroke="currentColor" stroke-width="2.5"
+                  viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg></span>3 rounds of revisions</li>
+            <li class="flex items-center gap-2.5 text-sm text-cream"><span
+                class="w-4 h-4 rounded-full bg-white/10 flex items-center justify-center shrink-0"><svg
+                  class="w-2.5 h-2.5 text-gold" fill="none" stroke="currentColor" stroke-width="2.5"
+                  viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg></span>30-day post-launch support</li>
+          </ul>
+          <a href="contact.html"
+            class="flex items-center justify-center gap-2 bg-gold text-cream text-sm font-medium px-5 py-3 rounded-full hover:bg-gold/80 transition-colors">
+            Get started
+          </a>
+        </div>
+
+        <!-- Enterprise -->
+        <div class="reveal d2 pkg-card border border-border rounded-2xl p-8 flex flex-col">
+          <p class="text-[0.65rem] tracking-widest uppercase text-muted mb-4">Enterprise</p>
+          <p class="font-display text-4xl font-semibold mb-1">Custom</p>
+          <p class="text-sm text-muted mb-8">Tailored engagements for complex organisations.</p>
+          <ul class="space-y-3 mb-8 flex-1">
+            <li class="flex items-center gap-2.5 text-sm"><span
+                class="w-4 h-4 rounded-full bg-gold-lt flex items-center justify-center shrink-0"><svg
+                  class="w-2.5 h-2.5 text-gold" fill="none" stroke="currentColor" stroke-width="2.5"
+                  viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg></span>Everything in Growth</li>
+            <li class="flex items-center gap-2.5 text-sm"><span
+                class="w-4 h-4 rounded-full bg-gold-lt flex items-center justify-center shrink-0"><svg
+                  class="w-2.5 h-2.5 text-gold" fill="none" stroke="currentColor" stroke-width="2.5"
+                  viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg></span>Unlimited pages &amp; assets</li>
+            <li class="flex items-center gap-2.5 text-sm"><span
+                class="w-4 h-4 rounded-full bg-gold-lt flex items-center justify-center shrink-0"><svg
+                  class="w-2.5 h-2.5 text-gold" fill="none" stroke="currentColor" stroke-width="2.5"
+                  viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg></span>Dedicated project manager</li>
+            <li class="flex items-center gap-2.5 text-sm"><span
+                class="w-4 h-4 rounded-full bg-gold-lt flex items-center justify-center shrink-0"><svg
+                  class="w-2.5 h-2.5 text-gold" fill="none" stroke="currentColor" stroke-width="2.5"
+                  viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg></span>Ongoing retainer available</li>
+            <li class="flex items-center gap-2.5 text-sm"><span
+                class="w-4 h-4 rounded-full bg-gold-lt flex items-center justify-center shrink-0"><svg
+                  class="w-2.5 h-2.5 text-gold" fill="none" stroke="currentColor" stroke-width="2.5"
+                  viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg></span>Unlimited revisions</li>
+            <li class="flex items-center gap-2.5 text-sm"><span
+                class="w-4 h-4 rounded-full bg-gold-lt flex items-center justify-center shrink-0"><svg
+                  class="w-2.5 h-2.5 text-gold" fill="none" stroke="currentColor" stroke-width="2.5"
+                  viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg></span>Priority response &amp; delivery</li>
+          </ul>
+          <a href="contact.html"
+            class="flex items-center justify-center gap-2 border border-charcoal text-charcoal text-sm font-medium px-5 py-3 rounded-full hover:bg-charcoal hover:text-cream transition-colors">
+            Let's talk
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════
+     FAQ
+════════════════════════════════ -->
+  <section class="py-24 px-6" x-data="{ active: null }">
+    <div class="max-w-3xl mx-auto">
+      <div class="text-center mb-14">
+        <p class="reveal text-[0.68rem] tracking-[0.18em] font-medium uppercase text-gold mb-3">FAQ</p>
+        <h2 class="reveal d1 font-display text-4xl font-semibold">Common questions.</h2>
+      </div>
+
+      <div class="space-y-3">
+
+        <template x-for="(faq, i) in [
+        { q: 'How does the process work?', a: 'We start with a free discovery call to understand your goals. From there we send a proposal, kick off with a brief, and move through design, feedback, and delivery in clear stages. You\'ll always know exactly where things stand.' },
+        { q: 'How many revision rounds do I get?', a: 'Each service includes 2–3 revision rounds depending on the package. Additional revisions can be added at a flat rate. Our process is collaborative so most projects land in the sweet spot within the included rounds.' },
+        { q: 'Do I own the final files?', a: 'Absolutely. Once final payment is received you own 100% of the delivered work — including all source files in Figma, AI, or SVG format.' },
+        { q: 'What if I only need one small thing?', a: 'No problem. We offer individual services for smaller scopes like a single social media template pack or a logo tweak. Just reach out and we\'ll put together a custom quote.' },
+        { q: 'Do you offer payment plans?', a: 'Yes. For projects over $1,000 we offer a 50% deposit to start with the remainder on delivery. Enterprise clients can discuss milestone-based billing on request.' },
+        { q: 'How long does a project take?', a: 'Timelines are listed per service above. Rush delivery (50% surcharge) is available for most projects — just mention it when you get in touch.' }
+      ]" :key="i">
+          <div class="border border-border rounded-xl overflow-hidden bg-white">
+            <button @click="active === i ? active = null : active = i"
+              class="w-full flex items-center justify-between gap-4 px-6 py-5 text-left hover:bg-gold-lt/20 transition-colors"
+              :aria-expanded="active === i">
+              <span class="font-medium text-sm" x-text="faq.q"></span>
+              <span :class="active === i ? 'rotate-45' : ''"
+                class="w-7 h-7 border border-border rounded-full flex items-center justify-center shrink-0 transition-transform duration-300"
+                aria-hidden="true">
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                </svg>
+              </span>
+            </button>
+            <div x-show="active === i" x-cloak x-transition:enter="transition ease-out duration-250"
+              x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"
+              x-transition:leave="transition ease-in duration-200" x-transition:leave-end="opacity-0"
+              class="px-6 pb-5 border-t border-border">
+              <p class="text-sm text-muted leading-relaxed pt-4" x-text="faq.a"></p>
+            </div>
+          </div>
+        </template>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════
+     CTA BANNER
+════════════════════════════════ -->
+  <section class="pb-24 px-6">
+    <div class="max-w-6xl mx-auto">
+      <div
+        class="reveal bg-gold-lt rounded-3xl px-10 py-14 lg:px-16 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+        <div>
+          <h2 class="font-display text-4xl lg:text-5xl font-semibold leading-[1.12] mb-3">
+            Not sure what<br /><em class="italic font-normal">you need?</em>
+          </h2>
+          <p class="text-muted text-base max-w-md">Book a free 30-minute call and we'll map out exactly what will move
+            the needle for your business.</p>
+        </div>
+        <a href="contact.html"
+          class="shrink-0 inline-flex items-center gap-2 bg-charcoal text-cream px-8 py-4 rounded-full text-sm font-medium hover:bg-charcoal/80 transition-colors">
+          Book a Free Call
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"
+            aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════
+     FOOTER
+════════════════════════════════ -->
+  <footer class="border-t border-border px-6 pt-12 pb-8">
+    <div class="max-w-6xl mx-auto">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+        <div class="sm:col-span-2 lg:col-span-1">
+          <a href="index.html" class="inline-flex items-center gap-2.5 mb-4">
+            <span class="w-7 h-7 bg-charcoal rounded flex items-center justify-center shrink-0">
+              <span class="font-display text-cream text-xs font-bold">S</span>
+            </span>
+            <span class="font-display text-[1.05rem] font-semibold">Sable Studio</span>
+          </a>
+          <p class="text-sm text-muted leading-relaxed">Crafting brands that people remember — one project at a time.
+          </p>
+        </div>
+        <div>
+          <p class="text-xs font-medium tracking-widest uppercase text-charcoal mb-4">Navigation</p>
+          <ul class="space-y-3">
+            <li><a href="index.html" class="text-sm text-muted hover:text-charcoal transition-colors">Home</a></li>
+            <li><a href="services.html" class="text-sm text-muted hover:text-charcoal transition-colors">Services</a>
+            </li>
+            <li><a href="about.html" class="text-sm text-muted hover:text-charcoal transition-colors">About</a></li>
+            <li><a href="testimonials.html"
+                class="text-sm text-muted hover:text-charcoal transition-colors">Testimonials</a></li>
+            <li><a href="contact.html" class="text-sm text-muted hover:text-charcoal transition-colors">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="text-xs font-medium tracking-widest uppercase text-charcoal mb-4">Services</p>
+          <ul class="space-y-3">
+            <li><span class="text-sm text-muted">Brand Identity</span></li>
+            <li><span class="text-sm text-muted">Web Design</span></li>
+            <li><span class="text-sm text-muted">Visual Design</span></li>
+            <li><span class="text-sm text-muted">Brand Strategy</span></li>
+          </ul>
+        </div>
+        <div>
+          <p class="text-xs font-medium tracking-widest uppercase text-charcoal mb-4">Say Hello</p>
+          <ul class="space-y-3">
+            <li><a href="mailto:hello@sablestudio.co"
+                class="text-sm text-muted hover:text-charcoal transition-colors break-all">hello@sablestudio.co</a></li>
+            <li><a href="contact.html" class="text-sm text-muted hover:text-charcoal transition-colors">Book a free call
+                →</a></li>
+          </ul>
+          <div class="flex gap-3 mt-6">
+            <a href="#" aria-label="Instagram"
+              class="w-8 h-8 border border-border rounded-full flex items-center justify-center text-muted hover:text-charcoal hover:border-charcoal transition-colors">
+              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+              </svg>
+            </a>
+            <a href="#" aria-label="LinkedIn"
+              class="w-8 h-8 border border-border rounded-full flex items-center justify-center text-muted hover:text-charcoal hover:border-charcoal transition-colors">
+              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="pt-6 border-t border-border flex flex-col sm:flex-row justify-between items-center gap-3">
+        <p class="text-xs text-muted">© 2025 Sable Studio. All rights reserved.</p>
+        <p class="text-xs text-muted">Deployed on <a href="https://netlify.com"
+            class="hover:text-charcoal transition-colors">Netlify</a>.</p>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ════════════════════════════════
+     SCROLL REVEAL
+════════════════════════════════ -->
+  <script>
+      (function () {
+        const els = document.querySelectorAll('.reveal');
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach(e => {
+            if (e.isIntersecting) {
+              e.target.classList.add('visible');
+              io.unobserve(e.target);
+            }
+          });
+        }, { threshold: 0.10 });
+        els.forEach(el => io.observe(el));
+      })();
+  </script>
+
+</body>
+
+</html>
